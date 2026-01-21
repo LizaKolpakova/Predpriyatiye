@@ -1,0 +1,39 @@
+﻿<Page x:Class="EnterpriceManagement.Screens.PurchasesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:EnterpriceManagement.Screens"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Закупки">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Закупки материалов" FontSize="20" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgPurchases"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier.Name}" Width="180"/>
+                <DataGridTextColumn Header="Материал" Binding="{Binding Material.Name}" Width="200"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Cost}" Width="80"/>
+                <DataGridTextColumn Header="Цена за ед." Binding="{Binding Price, StringFormat=C}" Width="120"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Total, StringFormat=C}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10">
+            <Button Content="Добавить закупку" Click="OnAdd" Width="120" Margin="5"/>
+            <Button Content="Остатки на складе →" Click="OnViewStock" Width="140" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Page>

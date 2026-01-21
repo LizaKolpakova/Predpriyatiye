@@ -1,0 +1,84 @@
+-- 1. Таблицы справочников
+CREATE TABLE Product (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Articul NVARCHAR(100) NOT NULL UNIQUE,
+    Name NVARCHAR(255) NOT NULL,
+    Description NVARCHAR(MAX)
+);
+
+CREATE TABLE Material (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(255) NOT NULL,
+    UnitOfMeasurement NVARCHAR(50) NOT NULL,
+    MinBalance DECIMAL(18,2) NOT NULL CHECK (MinBalance >= 0)
+);
+
+CREATE TABLE Supplier (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(255) NOT NULL,
+    Contact NVARCHAR(255)
+);
+
+CREATE TABLE Employee (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Surname NVARCHAR(100) NOT NULL,
+    Name NVARCHAR(100) NOT NULL,
+    LastName NVARCHAR(100),
+    JobTitle NVARCHAR(100) NOT NULL,
+    Department NVARCHAR(100),
+    Bid DECIMAL(18,2) NOT NULL CHECK (Bid >= 0)
+);
+
+CREATE TABLE Equipment (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(255) NOT NULL,
+    Number NVARCHAR(100) NOT NULL UNIQUE,
+    Status NVARCHAR(50) NOT NULL CHECK (Status IN (N'в работе', N'ремонт', N'свободно'))
+);
+
+-- 2. Спецификация (рецептура)
+CREATE TABLE BillOfMaterials (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    ProductId INT NOT NULL,
+    MaterialId INT NOT NULL,
+    CostToUnit DECIMAL(18,4) NOT NULL CHECK (CostToUnit > 0),
+    FOREIGN KEY (ProductId) REFERENCES Product(Id) ON DELETE CASCADE,
+    FOREIGN KEY (MaterialId) REFERENCES Material(Id) ON DELETE CASCADE,
+    UNIQUE (ProductId, MaterialId)
+);
+
+-- 3. Закупки
+CREATE TABLE Purchase (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    MaterialId INT NOT NULL,
+    SupplierId INT NOT NULL,
+    Date DATE NOT NULL,
+    Cost DECIMAL(18,4) NOT NULL CHECK (Cost > 0),
+    Price MONEY NOT NULL CHECK (Price >= 0),
+    FOREIGN KEY (MaterialId) REFERENCES Material(Id) ON DELETE NO ACTION,
+    FOREIGN KEY (SupplierId) REFERENCES Supplier(Id) ON DELETE NO ACTION
+);
+
+-- 4. Производственные заказы
+CREATE TABLE ProductionOrder (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    ProductId INT NOT NULL,
+    Client NVARCHAR(255) NOT NULL,
+    Cost INT NOT NULL CHECK (Cost > 0),
+    StartDate DATE NOT NULL,
+    EndDate DATE,
+    Status NVARCHAR(50) NOT NULL CHECK (Status IN (N'в ожидании', N'в работе', N'выполнен', N'отменён')),
+    FOREIGN KEY (ProductId) REFERENCES Product(Id) ON DELETE NO ACTION
+);
+
+-- 5. Назначение на заказ
+CREATE TABLE OrderAssignment (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    OrderId INT NOT NULL,
+    EmployeeId INT,
+    EquipmentId INT,
+    FOREIGN KEY (OrderId) REFERENCES ProductionOrder(Id) ON DELETE CASCADE,
+    FOREIGN KEY (EmployeeId) REFERENCES Employee(Id) ON DELETE SET NULL,
+    FOREIGN KEY (EquipmentId) REFERENCES Equipment(Id) ON DELETE SET NULL,
+    CHECK (EmployeeId IS NOT NULL OR EquipmentId IS NOT NULL)
+);

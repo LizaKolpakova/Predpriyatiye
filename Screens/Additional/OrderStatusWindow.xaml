@@ -1,0 +1,24 @@
+﻿<Window x:Class="EnterpriceManagement.Screens.Additional.OrderStatusWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EnterpriceManagement.Screens.Additional"
+        mc:Ignorable="d"
+        Title="Изменить статус" Height="180" Width="300">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="Выберите новый статус:" Margin="0,0,0,10"/>
+            <ComboBox x:Name="cbStatus" SelectedIndex="0">
+                <ComboBoxItem Content="в ожидании"/>
+                <ComboBoxItem Content="в работе"/>
+                <ComboBoxItem Content="выполнен"/>
+                <ComboBoxItem Content="отменён"/>
+            </ComboBox>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15">
+                    <Button Content="OK" Click="OnOk" Width="60" Margin="5"/>
+                    <Button Content="Отмена" Click="OnCancel" Width="70" Margin="5"/>
+                </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

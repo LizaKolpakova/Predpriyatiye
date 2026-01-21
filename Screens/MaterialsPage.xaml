@@ -1,0 +1,38 @@
+﻿<Page x:Class="EnterpriceManagement.Screens.MaterialsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:EnterpriceManagement.Screens"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="MaterialsPage">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Справочник материалов" FontSize="20" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgMaterials"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="250"/>
+                <DataGridTextColumn Header="Ед. изм." Binding="{Binding UnitOfMeasurement}" Width="100"/>
+                <DataGridTextColumn Header="Мин. остаток" Binding="{Binding MinBalance}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10">
+            <Button Content="Добавить" Click="OnAdd" Width="90" Margin="5"/>
+            <Button Content="Изменить" Click="OnEdit" Width="90" Margin="5"/>
+            <Button Content="Удалить" Click="OnDelete" Width="90" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Page>

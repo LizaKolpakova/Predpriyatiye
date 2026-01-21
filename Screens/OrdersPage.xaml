@@ -1,0 +1,39 @@
+﻿<Page x:Class="EnterpriceManagement.Screens.OrdersPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EnterpriceManagement.Screens"
+        mc:Ignorable="d"
+        Title="Производственные заказы" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Производственные заказы" FontSize="20" Margin="0,0,0,15"/>
+
+        <DataGrid x:Name="dgOrders"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Client}" Width="150"/>
+                <DataGridTextColumn Header="Продукция" Binding="{Binding Product.Name}" Width="200"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Cost}" Width="80"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding StartDate, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding EndDate, StringFormat=d}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10">
+            <Button Content="Создать заказ" Click="OnCreateOrder" Width="110" Margin="5"/>
+            <Button Content="Изменить статус" Click="OnChangeStatus" Width="120" Margin="5"/>
+            <Button Content="Рассчитать материалы" Click="OnCalculateMaterials" Width="150" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,35 @@
+﻿<Window x:Class="EnterpriceManagement.Screens.Additional.AssignmentEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EnterpriceManagement.Screens.Additional"
+        mc:Ignorable="d"
+        Title="Новое назначение" Height="450" Width="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Производственный заказ:"/>
+        <ComboBox x:Name="cbOrders" Grid.Row="1" Margin="0,5"/>
+
+        <TextBlock Text="Сотрудник:" Grid.Row="2"/>
+        <ComboBox x:Name="cbEmployees" Grid.Row="3" Margin="0,5"/>
+
+        <TextBlock Text="Оборудование:" Grid.Row="4"/>
+        <ComboBox x:Name="cbEquipment" Grid.Row="5" Margin="0,5"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15">
+            <Button Content="Сохранить" Click="OnSave" Width="80" Margin="5"/>
+            <Button Content="Отмена" Click="OnCancel" Width="80" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Window>

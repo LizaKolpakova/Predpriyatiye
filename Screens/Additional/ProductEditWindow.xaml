@@ -1,0 +1,32 @@
+﻿<Window x:Class="EnterpriceManagement.Screens.Additional.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EnterpriceManagement.Screens.Additional"
+        mc:Ignorable="d"
+        Title="Редактирование продукции" Height="450" Width="800">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Артикул:"/>
+        <TextBox x:Name="txtArticul" Grid.Row="1" Margin="0,5"/>
+
+        <TextBlock Text="Название:" Grid.Row="2"/>
+        <TextBox x:Name="txtName" Grid.Row="3" Margin="0,5"/>
+
+        <TextBlock Text="Описание:" Grid.Row="4"/>
+        <TextBox x:Name="txtDescription" Grid.Row="5" AcceptsReturn="True" Height="60" VerticalScrollBarVisibility="Auto" Margin="0,5"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <Button Content="Сохранить" Click="OnSave" Width="80" Margin="5"/>
+            <Button Content="Отмена" Click="OnCancel" Width="80" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</Window>
